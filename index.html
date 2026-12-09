@@ -1,0 +1,432 @@
+<!DOCTYPE html><html lang="zh-CN"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>导航</title>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:#f4f6fa;color:#1b1f27;padding:0 40px 80px;
+font:14px/1.5 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",system-ui,sans-serif;
+-webkit-font-smoothing:antialiased}
+.wrap{max-width:1600px;margin:0 auto}
+
+header{position:sticky;top:0;z-index:20;background:#f4f6fa;padding:26px 0 14px;
+display:flex;align-items:center;gap:24px}
+h1{margin:0;font-size:28px;font-weight:800;letter-spacing:.02em;color:#2f6bfa}
+#q{margin-left:auto;width:min(460px,46vw);height:48px;padding:0 22px;
+font:inherit;font-size:15px;color:inherit;background:#fff;border:1px solid #e5e9f2;
+border-radius:999px;outline:none;transition:border-color .15s,box-shadow .15s}
+#q::placeholder{color:#98a1b0;font-weight:500}
+#q:focus{border-color:#c2d1f4;box-shadow:0 0 0 4px rgba(47,107,250,.07)}
+.admin{width:48px;height:48px;flex:0 0 auto;display:grid;place-items:center;
+background:#fff;border:1px solid #e5e9f2;border-radius:999px;color:#5b6472;
+transition:color .15s,border-color .15s,box-shadow .15s}
+.admin:hover{color:#2f6bfa;border-color:#c6d4f5;box-shadow:0 4px 12px rgba(47,107,250,.12)}
+
+.tags{display:flex;flex-wrap:wrap;gap:10px;padding:8px 0 22px}
+.tag{display:inline-flex;align-items:center;gap:7px;height:36px;padding:0 16px;
+border:1px solid #e5e9f2;border-radius:999px;background:#fff;color:inherit;
+font:inherit;font-size:13.5px;font-weight:500;white-space:nowrap;cursor:pointer}
+.tag:hover{border-color:#d5dbe8}
+.tag span{font-size:12.5px;font-weight:600;color:#7c8698}
+.tag.on{background:#2f6bfa;border-color:#2f6bfa;color:#fff;box-shadow:0 4px 12px rgba(47,107,250,.25)}
+.tag.on span{color:rgba(255,255,255,.72)}
+
+section{margin-bottom:36px}
+h2{display:flex;align-items:center;gap:11px;margin:0 0 16px;font-size:16.5px;font-weight:700}
+h2::before{content:"";width:4px;height:18px;border-radius:2px;background:#2f6bfa}
+h2 span{font-size:12px;font-weight:600;color:#7c8698}
+
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px 16px}
+.card{display:flex;align-items:center;gap:11px;min-height:64px;padding:14px 16px;
+background:#fff;border:1px solid #e5e9f2;border-radius:12px;color:inherit;text-decoration:none;
+transition:border-color .15s,box-shadow .15s,transform .15s}
+.card:hover{border-color:#c2d1f4;box-shadow:0 6px 18px rgba(36,64,128,.08);transform:translateY(-1px)}
+.box{position:relative;width:22px;height:22px;flex:0 0 auto}
+.ph{position:absolute;inset:0;display:grid;place-items:center;border-radius:6px;
+font-size:11.5px;font-weight:700;text-transform:uppercase;
+background:hsl(var(--h) 76% 95%);color:hsl(var(--h) 52% 44%)}
+.ico{position:absolute;inset:2px;width:18px;height:18px;border-radius:4px;object-fit:contain}
+.tx{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+
+.empty{display:none;color:#7c8698;padding:40px 0}
+.empty.on{display:block}
+footer{margin-top:8px;padding-top:16px;border-top:1px solid #e5e9f2;color:#7c8698;font-size:12px}
+.toast{position:fixed;left:50%;bottom:30px;z-index:50;padding:12px 18px;border-radius:999px;
+background:#1b1f27;color:#fff;font-size:13px;line-height:1;
+opacity:0;pointer-events:none;transform:translate(-50%,10px);transition:opacity .2s,transform .2s}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+
+@media (max-width:1100px){
+body{padding:0 28px 64px}
+#q{width:min(300px,46vw)}
+.grid{grid-template-columns:repeat(auto-fill,minmax(186px,1fr));gap:12px}
+}
+@media (max-width:720px){
+body{padding:0 18px 60px}
+header{position:static;flex-wrap:wrap;padding-top:18px}
+h1{font-size:24px}
+#q{order:3;width:100%;margin-left:0}
+.tags{gap:8px;padding-bottom:14px}
+.tag{height:32px;padding:0 13px;font-size:13px}
+.grid{grid-template-columns:repeat(auto-fill,minmax(152px,1fr));gap:10px}
+.card{min-height:56px;padding:12px 13px;align-items:flex-start;gap:9px}
+.tx{white-space:normal;line-height:1.35;font-size:13.5px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+ <header>
+  <h1>导航</h1>
+  <input id="q" type="search" placeholder="搜索..." autocomplete="off">
+  <a class="admin" id="admin" href="#" aria-label="后台管理">
+   <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="12" cy="8.2" r="3.4"/>
+    <path d="M4.8 20.4c0-3.7 3.2-6.2 7.2-6.2s7.2 2.5 7.2 6.2"/>
+   </svg>
+  </a>
+ </header>
+
+<div class="tags" id="tags"></div>
+<main id="list"></main>
+<p class="empty" id="empty">没有匹配的站点</p>
+<footer>共 <span id="total">0</span> 个站点</footer>
+<div class="toast" id="toast">后台地址还没配置，在 HTML 里的 ADMIN_URL 填上即可</div>
+</div>
+
+<script>
+// 后台入口：填了就跳转，留空点击会提示
+const ADMIN_URL = "https://github.com/login";
+
+const DATA = [
+ { name:"AI 助手", items:[
+  ["ChatGPT","https://chatgpt.com/"],
+  ["Gemini","https://gemini.google.com/"],
+  ["Grok","https://grok.com/"],
+  ["DeepSeek","https://www.deepseek.com/"],
+  ["豆包","https://www.doubao.com/"],
+  ["谷歌做图","https://labs.google/fx/zh/tools/flow"]
+ ]},
+ { name:"常用", items:[
+  ["Apple","https://www.apple.com/"],
+  ["iCloud","https://www.icloud.com/"],
+  ["360搜索","https://www.so.com/"],
+  ["Bing","https://cn.bing.com/"],
+  ["百度百科","https://baike.baidu.com/"],
+  ["新浪网","https://www.sina.com.cn/"],
+  ["百度","https://www.baidu.com/"],
+  ["Google","https://www.google.com/"],
+  ["必应","https://www.bing.com/"],
+  ["搜狗","https://www.sogou.com/"],
+  ["Yahoo","https://hk.yahoo.com/"],
+  ["Yandex","https://yandex.com/"],
+  ["维基百科","https://zh.wikipedia.org/zh-hk/"],
+  ["哔哩哔哩","https://www.bilibili.com/"],
+  ["Outlook","https://login.live.com/login.srf?wa=wsignin1.0&rpsnv=170&ct=1737043201&rver=7.5.2211.0&wp=MBI_SSL&wreply=https%3a%2f%2foutlook.live.com%2fowa%2f%3fnlp%3d1%26cobrandid%3dab0455a0-8d03-46b9-b18b-df2f57b9e44c%26deeplink%3dowa%252f%26RpsCsrfState%3dda987e62-c874-394e-001d-a649b4ebd8f1&id=292841&aadredir=1&CBCXT=out&lw=1&fl=dob%2cflname%2cwld&cobrandid=ab0455a0-8d03-46b9-b18b-df2f57b9e44c"]
+ ]},
+ { name:"我的工具", items:[
+  ["雷电云","https://www.ldyuncs.com/"],
+  ["QQ邮箱设置中心","https://wx.mail.qq.com/account#/"],
+  ["Outlook别名添加","https://account.live.com/names/manage?mkt=zh-CN&refd=account.microsoft.com&refp=profile"],
+  ["少数派","https://sspai.com/"],
+  ["三星帐户","https://account.samsung.com/"],
+  ["算力云","https://www.suanlix.com/"],
+  ["蓝奏云","https://www.lanzou.com/"],
+  ["文叔叔","https://www.wenshushu.cn/"],
+  ["视频下载器","https://mpmux.com/"],
+  ["国家企业信用信息查询","https://www.gsxt.gov.cn/"],
+  ["合同示范文本库","https://htsfwb.samr.gov.cn/"],
+  ["iFixit","https://zh.ifixit.com/"],
+  ["Tbox导航","https://www.tboxn.com/"],
+  ["Z-Library","https://zh.loves.works/"]
+ ]},
+ { name:"我的 eSIM", items:[
+  ["RedteaGO","https://redteago.com/"],
+  ["Airalo","https://www.airalo.com/"],
+  ["3HK","https://www.three.com.hk/"],
+  ["eSIMDB","https://esimdb.com/"],
+  ["MiniLPA","https://github.com/EsimMoe/MiniLPA"],
+  ["菲律宾Smart","https://smart.com.ph/"],
+  ["giffgaff","https://www.giffgaff.com/"],
+  ["Mobimatter","https://mobimatter.com/"],
+  ["Eskimo","https://www.eskimo.travel/"],
+  ["esim.net","https://www.esim.net/"],
+  ["乌龟电信","https://www.esim.gg/"],
+  ["EasyEUICC","https://gitea.angry.im/PeterCxy/OpenEUICC/releases"]
+ ]},
+ { name:"手机 / Android", items:[
+  ["元萝卜","https://github.com/Katana-Official/SPatch-Update/releases"],
+  ["HookEuicc","https://github.com/Unicorn369/HookEuicc"],
+  ["UTM","https://getutm.app/"],
+  ["AltStore","https://altstore.io/"],
+  ["TrollStore","https://github.com/opa334/TrollStore"]
+ ]},
+ { name:"Windows", items:[
+  ["微PE","https://www.wepe.com.cn/"],
+  ["MSDN","https://msdn.itellyou.cn/"],
+  ["UUP dump","https://uupdump.net/"]
+ ]},
+ { name:"Mac 虚拟机", items:[
+  ["Parallels Desktop","https://www.parallels.com/"],
+  ["CodeWeavers","https://www.codeweavers.com/crossover"],
+  ["Whisky","https://getwhisky.app/"],
+  ["Mac 版 BlueStacks 安卓模擬器","https://www.bluestacks.com/"]
+ ]},
+ { name:"Mac 软件", items:[
+  ["数码荔枝","https://www.lizhi.io/"],
+  ["Keka","https://www.keka.io/"],
+  ["Paste","https://pasteapp.me/"],
+  ["Pock","https://pock.dev/"],
+  ["One Switch","https://fireball.studio/oneswitch/"],
+  ["betterzip","http://www.betterzip.net/"],
+  ["CheatSheet","https://cheatsheet-mac.en.softonic.com/mac"],
+  ["腾讯柠檬清理","https://lemon.qq.com/"],
+  ["Bartender 3","https://www.macbartender.com/"],
+  ["Setapp","https://setapp.com/"],
+  ["IINA","https://iina.io/"],
+  ["MacOS启动盘制作","https://support.apple.com/zh-cn/HT201372"],
+  ["pap.er","http://paper.meiyuan.in/"],
+  ["AppStorrent","https://appstorrent.ru/"],
+  ["小米跨端智联","https://hyperos.mi.com/continuity/abilities/ab0016"],
+  ["Better365官网","https://www.better365.cn/"],
+  ["Mac微信双开脚本","https://github.com/MaoTouHU/WeChatMulti-macOS"],
+  ["Mac软件库","https://github.com/open-saas-directory/awesome-native-macosx-apps"],
+  ["同花顺","https://www.10jqka.com.cn/"],
+  ["NDM","http://www.neatdownloadmanager.com/index.php/en/"],
+  ["FDM","https://www.freedownloadmanager.org/"],
+  ["KeePassXC","https://keepassxc.org/"],
+  ["Greasy Fork","https://greasyfork.org/zh-CN"],
+  ["Tampermonkey","http://www.tampermonkey.net/"],
+  ["TeamViewer","https://www.teamviewer.cn/cn/"],
+  ["Google Chrome","https://www.google.cn/intl/zh-CN/chrome/"],
+  ["QtScrcpy","https://gitee.com/Barryda/QtScrcpy/"],
+  ["Kodi","https://kodi.tv/"],
+  ["rustdesk开源远程","https://github.com/rustdesk/rustdesk"],
+  ["Typora","https://typora.io/"],
+  ["LocalSend","https://localsend.org/zh-CN"],
+  ["Clash Verge","https://www.clashverge.dev/index.html"],
+  ["Reqable","https://reqable.com/zh-CN/"],
+ ]},
+ { name:"邮箱", items:[
+  ["Gmail","https://gmail.com/"],
+  ["Outlook","https://outlook.com/"],
+  ["Proton Mail","https://protonmail.com/"],
+  ["QQ邮箱","https://mail.qq.com/"],
+ ]},
+ { name:"社区", items:[
+  ["Tiktok","https://www.tiktok.com/"],
+  ["抖音","https://www.douyin.com/"],
+  ["X","https://x.com/"],
+  ["Facebook","https://www.facebook.com/"],
+  ["Instagram","https://www.instagram.com/"],
+  ["小红书","https://www.xiaohongshu.com/"]
+ ]},
+ { name:"站长工具", items:[
+  ["Google SEO","https://search.google.com/search-console/welcome"],
+  ["Bing SEO","https://www.bing.com/webmasters"],
+  ["Ahrefs","https://ahrefs.com/zh/free-seo-tools"],
+  ["SimilarWeb","https://www.similarweb.com/"],
+  ["Brand24","https://brand24.com/"]
+ ]},
+ { name:"钱包工具", items:[
+  ["PayPal","https://www.paypal.com/"],
+  ["支付宝","https://www.alipay.com/"],
+  ["虚拟信用卡TG版","https://t.me/pikabaobot?start=d59c8347-d"],
+  ["Oklink","https://www.oklink.com/"],
+  ["Blockchair","https://blockchair.com/"],
+  ["Etherscan","https://etherscan.io/"],
+  ["Tronscan","https://tronscan.org/"],
+  ["转账生成图","https://www.zuantu.vip/"],
+  ["web3钱包标记","https://checkcryptoaddress.com/"],
+  ["BIP39-CN版","https://bip39.onekey.so/"],
+  ["BIP39","https://github.com/iancoleman/bip39"]
+ ]},
+ { name:"IP 查询", items:[
+  ["Browserscan","https://www.browserscan.net/zh/ipcheck"],
+  ["ip2proxy","https://www.ip2proxy.com/demo#proxyresult"],
+  ["IP138","https://ip138.com/"]
+ ]},
+ { name:"数字货币行情", items:[
+  ["Coinmarketcap","https://coinmarketcap.com/"],
+  ["非小号","https://www.feixiaohao.com/"]
+ ]},
+ { name:"工具", items:[
+  ["2FA 在线","https://www.browserscan.net/zh/2fa"],
+  ["白描","https://web.baimiaoapp.com/"],
+  ["二维码生成","https://cli.im/"],
+  ["临时邮箱","https://fviainboxes.com/"],
+  ["各国时间","https://cn.piliapp.com/time-now/converter"],
+  ["各国节日","https://www.amz123.com/tools-festival"],
+  ["微软别名管理","https://account.live.com/names/manage"],
+  ["锤子 HTTP 在线","https://www.toolhelper.cn/Html/Preview"],
+  ["Notepad++","https://notepad-plus-plus.org/"],
+  ["Pixpin","https://pixpin.cn/"],
+  ["V2rayNG","https://github.com/2dust/v2rayNG"],
+  ["Reqable","https://reqable.com/zh-CN/"],
+  ["WPS Office","https://www.wps.cn/"],
+  ["美图秀秀","https://pc.meitu.com/download"],
+  ["有道翻译","https://fanyi.youdao.com/download-multi"],
+  ["微信输入法","https://z.weixin.qq.com/"],
+  ["7-Zip","https://www.7-zip.org/"],
+  ["比特浏览器","https://www.bitbrowser.net/"],
+  ["雷电模拟器","https://www.ldmnq.com/"],
+  ["微 PE","https://www.wepe.com.cn/"],
+  ["迅雷","https://www.xunlei.com/"],
+  ["UCloud","https://www.ucloud-global.com/"],
+  ["MSDN","https://msdn.itellyou.cn/"],
+  ["MAS","https://massgrave.dev/"],
+  ["TeamViewer","https://www.teamviewer.com/"],
+  ["Thunderbird","https://www.thunderbird.net/"],
+  ["RustDesk","https://rustdesk.com/zh-cn"]
+ ]},
+ { name:"浏览器", items:[
+  ["Chrome","https://www.google.com/intl/zh-CN/chrome/"],
+  ["Opera","https://www.opera.com/"],
+  ["Firefox","https://www.firefox.com/"],
+  ["Edge","https://www.microsoft.com/zh-cn/edge"],
+  ["夸克","https://www.quark.cn/"]
+ ]},
+ { name:"Chrome 插件", items:[
+  ["Authenticator","https://chromewebstore.google.com/detail/bhghoamapcdpbohphigoooaddinpkbai"],
+  ["密码生成器","https://chromewebstore.google.com/detail/jnjobgjobffgmgfnkpkjfjkkfhfikmfl"],
+  ["Note-it Aside","https://chromewebstore.google.com/detail/dphbcebnfdinmcjnmhhglojgfhegmngc"],
+  ["草料二维码","https://chromewebstore.google.com/detail/moombeodfomdpjnpocobemoiaemednkg"],
+  ["篡改猴","https://chromewebstore.google.com/detail/dhdgffkkebhmkfjojejmpbldmpobfkfo"],
+  ["右键搜","https://chromewebstore.google.com/detail/chjkdlhiakokpljcgekfjajilbigiani"],
+  ["当图电商","https://downpictures.com/extension"],
+  ["重复词高亮","https://chromewebstore.google.com/detail/selection-highlighter/nepmkgohgoagfgcoegjaggacodcpdibj"]
+ ]},
+ { name:"域名工具", items:[
+  ["Cloudflare","https://www.cloudflare.com/"],
+  ["GoDaddy","https://www.godaddy.com/"],
+  ["Dynadot","https://www.dynadot.com/"],
+  ["Whois 查询","https://who.is/"],
+  ["阿里云域名控制台","https://dc.console.aliyun.com/"]
+ ]},
+ { name:"IM 聊天", items:[
+  ["Telegram","https://telegram.org/"],
+  ["WhatsApp","https://www.whatsapp.com/"],
+  ["Signal","https://signal.org/"],
+  ["微信","https://weixin.qq.com/"],
+  ["QQ","https://im.qq.com/"]
+ ]},
+ { name:"IM 工具", items:[
+  ["Helloword","https://www.helloword.com.cn/"],
+  ["易翻译","https://www.yifanyi.com.cn/"],
+  ["易歪歪","https://www.eyy250.com/"],
+  ["海王出海","https://www.haiwangweb.com/"]
+ ]},
+ { name:"在线客服", items:[
+  ["JivoChat","https://www.jivochat.com/"],
+  ["美洽","https://www.meiqia.com/"]
+ ]},
+ { name:"TG 工具", items:[
+  ["Tonkeeper","https://tonkeeper.com/"],
+  ["Fragment","https://fragment.com/"],
+  ["Major","https://major.tg/"],
+  ["Getgems","https://getgems.io/"],
+  ["Marketapp","https://marketapp.ws/"],
+  ["Portals","http://portals.tg/"],
+  ["Mrkt","http://mrkt.xyz/"],
+  ["feeeIoBot","https://t.me/feeeIoBot"],
+  ["ChaNFT","https://t.me/ChaNFT_Bot"],
+  ["TGBOT 群","https://t.me/tgbot"],
+  ["chelpbot 频道","https://t.me/chelpbot"],
+  ["TG 查","https://t.me/tgcha"],
+  ["BotFather","https://t.me/BotFather"],
+  ["LivegramBot","https://t.me/LivegramBot"],
+  ["OKpay","https://t.me/okpay"],
+  ["TG 中文","https://t.me/setlanguage/zh-hans-beta"],
+  ["TG 注销","https://my.telegram.org/auth?to=delete"]
+ ]}
+];
+
+const host = u => new URL(u).hostname;
+const initial = n => n.trim()[0].toUpperCase();
+const hue = n => [...n].reduce((a, c) => (a * 31 + c.charCodeAt(0)) % 360, 0);
+
+const list = document.getElementById('list');
+const tags = document.getElementById('tags');
+const q = document.getElementById('q');
+const empty = document.getElementById('empty');
+const total = document.getElementById('total');
+
+const count = DATA.reduce((n, g) => n + g.items.length, 0);
+total.textContent = count;
+
+list.innerHTML = DATA.map(g => {
+ const cards = g.items.map(([n, u]) => {
+  const h = host(u);
+  return `<a class="card" href="${u}" target="_blank" rel="noopener" title="${n}">
+  <span class="box" style="--h:${hue(n)}">
+   <span class="ph">${initial(n)}</span>
+   <img class="ico" alt="" loading="lazy" src="https://${h}/favicon.ico" data-alt="https://favicone.com/${h}?s=32" onerror="iconFail(this)">
+  </span>
+  <span class="tx">${n}</span>
+ </a>`;
+ }).join('');
+ return `<section><h2>${g.name}<span>${g.items.length}</span></h2><div class="grid">${cards}</div></section>`;
+}).join('');
+
+/* 图标：站点自身 → favicone → 首字母色块 */
+function iconFail(img) {
+ if (img.dataset.alt) {
+  img.src = img.dataset.alt;
+  img.removeAttribute('data-alt');
+ } else img.remove();
+}
+
+/* 分类胶囊 */
+tags.innerHTML = `<button class="tag on" data-t="全部">全部 <span>${count}</span></button>`
+ + DATA.map(g => `<button class="tag" data-t="${g.name}">${g.name} <span>${g.items.length}</span></button>`).join('');
+
+let active = '全部';
+
+function apply() {
+ const k = q.value.trim().toLowerCase();
+ let shown = 0;
+ list.querySelectorAll('section').forEach((sec, i) => {
+  const inGroup = active === '全部' || DATA[i].name === active;
+  let hit = 0;
+  sec.querySelectorAll('.card').forEach(card => {
+   const ok = inGroup && (!k || (card.textContent + card.href).toLowerCase().includes(k));
+   card.style.display = ok ? '' : 'none';
+   if (ok) hit++;
+  });
+  sec.hidden = !hit;
+  shown += hit;
+ });
+ empty.classList.toggle('on', !shown);
+}
+
+tags.onclick = e => {
+ const btn = e.target.closest('.tag');
+ if (!btn) return;
+ tags.querySelector('.tag.on')?.classList.remove('on');
+ btn.classList.add('on');
+ active = btn.dataset.t;
+ apply();
+};
+q.oninput = apply;
+
+/* 后台按钮 */
+const admin = document.getElementById('admin');
+const toast = document.getElementById('toast');
+let timer;
+if (ADMIN_URL) {
+ admin.href = ADMIN_URL;
+ admin.target = '_blank';
+ admin.rel = 'noopener';
+} else {
+ admin.onclick = e => {
+  e.preventDefault();
+  toast.classList.add('on');
+  clearTimeout(timer);
+  timer = setTimeout(() => toast.classList.remove('on'), 2400);
+ };
+}
+</script>
+</body>
+</html>
+<!-- （注：内容由AI生成） -->
